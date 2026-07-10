@@ -1,0 +1,418 @@
+{
+  "info": {
+    "name": "API Recrutement IA",
+    "description": "Collection complète pour tester l'API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register - CANDIDAT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"candidat@test.com\",\n  \"password\": \"password123\",\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Jean\",\n  \"role\": \"CANDIDAT\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/register",
+              "host": ["{{BASE_URL}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Register - RH",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"rh@test.com\",\n  \"password\": \"password123\",\n  \"nom\": \"Martin\",\n  \"prenom\": \"Sophie\",\n  \"role\": \"RH\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/register",
+              "host": ["{{BASE_URL}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"candidat@test.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/login",
+              "host": ["{{BASE_URL}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Offres",
+      "item": [
+        {
+          "name": "Get All Offres",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/offres",
+              "host": ["{{BASE_URL}}"],
+              "path": ["offres"]
+            }
+          }
+        },
+        {
+          "name": "Get Offre by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/offres/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["offres", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Offre (RH)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titre\": \"Développeur Python\",\n  \"description\": \"Rejoignez notre équipe pour développer des solutions innovantes.\",\n  \"competences_requises\": [\n    {\"nom\": \"Python\", \"poids\": 30},\n    {\"nom\": \"SQL\", \"poids\": 20}\n  ],\n  \"diplome_requis\": \"Bac+2\",\n  \"experience_requise\": 2\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/offres",
+              "host": ["{{BASE_URL}}"],
+              "path": ["offres"]
+            }
+          }
+        },
+        {
+          "name": "Update Offre (RH)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titre\": \"Développeur Python Senior\",\n  \"description\": \"Titre mis à jour\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/offres/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["offres", "1"]
+            }
+          }
+        },
+        {
+          "name": "Fermer Offre (RH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/offres/1/fermer",
+              "host": ["{{BASE_URL}}"],
+              "path": ["offres", "1", "fermer"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Candidatures",
+      "item": [
+        {
+          "name": "Postuler (avec CV + Diplôme)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "offre_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "cv",
+                  "type": "file",
+                  "src": "/path/to/cv.pdf"
+                },
+                {
+                  "key": "diplome",
+                  "type": "file",
+                  "src": "/path/to/diplome.pdf"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/candidatures",
+              "host": ["{{BASE_URL}}"],
+              "path": ["candidatures"]
+            }
+          }
+        },
+        {
+          "name": "Mes Candidatures",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/candidatures/moi",
+              "host": ["{{BASE_URL}}"],
+              "path": ["candidatures", "moi"]
+            }
+          }
+        },
+        {
+          "name": "Get Candidatures pour une Offre (RH)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/offres/1/candidatures",
+              "host": ["{{BASE_URL}}"],
+              "path": ["offres", "1", "candidatures"]
+            }
+          }
+        },
+        {
+          "name": "Get Candidature by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/candidatures/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["candidatures", "1"]
+            }
+          }
+        },
+        {
+          "name": "Accepter Candidature (RH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/candidatures/1/accepter",
+              "host": ["{{BASE_URL}}"],
+              "path": ["candidatures", "1", "accepter"]
+            }
+          }
+        },
+        {
+          "name": "Refuser Candidature (RH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/candidatures/1/refuser",
+              "host": ["{{BASE_URL}}"],
+              "path": ["candidatures", "1", "refuser"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Centres Examen",
+      "item": [
+        {
+          "name": "Get All Centres",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/centres",
+              "host": ["{{BASE_URL}}"],
+              "path": ["centres"]
+            }
+          }
+        },
+        {
+          "name": "Create Centre (ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Centre Paris 1\",\n  \"adresse\": \"123 Rue de la Paix\",\n  \"ville\": \"Paris\",\n  \"code_postal\": \"75001\",\n  \"latitude\": 48.8566,\n  \"longitude\": 2.3522,\n  \"accessible_pmr\": true,\n  \"capacite_max\": 30\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/centres",
+              "host": ["{{BASE_URL}}"],
+              "path": ["centres"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Convocations",
+      "item": [
+        {
+          "name": "Create Convocation (RH)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidature_id\": 1,\n  \"centre_id\": 1,\n  \"date_epreuve\": \"2026-08-15\",\n  \"heure_debut\": \"09:00\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/convocations",
+              "host": ["{{BASE_URL}}"],
+              "path": ["convocations"]
+            }
+          }
+        },
+        {
+          "name": "Mes Convocations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/convocations/moi",
+              "host": ["{{BASE_URL}}"],
+              "path": ["convocations", "moi"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/health",
+              "host": ["{{BASE_URL}}"],
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    },
+    {
+      "key": "TOKEN",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "type": "string"
+    }
+  ]
+}
