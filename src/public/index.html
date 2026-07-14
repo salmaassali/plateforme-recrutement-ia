@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interface de Test - Backend API</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen p-8">
+    
+    <div class="max-w-4xl mx-auto">
+        
+        <header class="mb-10 text-center">
+            <h1 class="text-4xl font-extrabold text-blue-600 mb-2">Plateforme de Recrutement IA</h1>
+            <p class="text-gray-500">Interface de Démonstration (Connectée au Backend Node.js)</p>
+        </header>
+
+        <!-- Statut du Serveur -->
+        <div class="bg-white rounded-xl shadow-sm p-6 mb-8 border border-gray-100 flex justify-between items-center">
+            <div>
+                <h2 class="text-lg font-semibold text-gray-800">Statut de l'API</h2>
+                <p class="text-sm text-gray-500" id="api-url">http://localhost:3000</p>
+            </div>
+            <button onclick="checkHealth()" class="bg-blue-100 text-blue-700 px-4 py-2 rounded-lg font-medium hover:bg-blue-200 transition">
+                Tester la connexion
+            </button>
+        </div>
+
+        <div id="health-result" class="hidden mb-8 p-4 rounded-lg bg-green-50 text-green-700 border border-green-200">
+            ✅ <span id="health-message"></span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+            
+            <!-- Créer un Candidat -->
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">1. Créer un compte candidat</h3>
+                
+                <form id="register-form" class="space-y-4">
+                    <input type="text" id="prenom" placeholder="Prénom (ex: Jean)" class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 outline-none" required>
+                    <input type="text" id="nom" placeholder="Nom (ex: Dupont)" class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 outline-none" required>
+                    <input type="email" id="email" placeholder="Email" class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 outline-none" required>
+                    <input type="password" id="password" placeholder="Mot de passe (min 6 caractères)" class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 outline-none" required>
+                    
+                    <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-2.5 rounded-lg hover:bg-blue-700 transition">
+                        S'inscrire
+                    </button>
+                </form>
+
+                <div id="register-result" class="mt-4 text-sm hidden p-3 rounded-lg bg-gray-100 overflow-auto text-xs font-mono"></div>
+            </div>
+
+            <!-- Lister les Offres -->
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">2. Lister les offres d'emploi</h3>
+                <p class="text-gray-500 text-sm mb-4">Affiche la liste des offres d'emploi depuis la base de données MySQL.</p>
+                
+                <button onclick="fetchOffres()" class="w-full bg-purple-600 text-white font-semibold py-2.5 rounded-lg hover:bg-purple-700 transition">
+                    Récupérer les offres
+                </button>
+
+                <div id="offres-result" class="mt-4 hidden p-3 rounded-lg bg-gray-900 text-green-400 overflow-auto h-48 text-xs font-mono"></div>
+            </div>
+
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+
+            <!-- Créer une offre de test (RH) -->
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 bg-yellow-50">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">2.5 Créer une offre (RH - Test)</h3>
+                <p class="text-gray-500 text-sm mb-4">📝 Créez une offre de test pour pouvoir postuler</p>
+                
+                <form id="create-offre-form" class="space-y-3">
+                    <input type="email" id="rh-email" placeholder="Email RH" class="w-full border rounded-lg p-2 text-sm" value="rh@test.com" required>
+                    <input type="password" id="rh-password" placeholder="Mot de passe" class="w-full border rounded-lg p-2 text-sm" value="test123" required>
+                    <input type="text" id="offre-titre" placeholder="Titre (ex: Dev Python)" class="w-full border rounded-lg p-2 text-sm" required>
+                    <textarea id="offre-description" placeholder="Description" class="w-full border rounded-lg p-2 text-sm h-20" required></textarea>
+                    
+                    <button type="submit" class="w-full bg-yellow-600 text-white font-semibold py-2 rounded-lg text-sm hover:bg-yellow-700 transition">
+                        Créer offre
+                    </button>
+                </form>
+
+                <div id="create-offre-result" class="mt-3 text-xs hidden p-2 rounded-lg bg-gray-100 overflow-auto max-h-32"></div>
+            </div>
+
+            <!-- Se Connecter -->
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">3. Se connecter</h3>
+                
+                <form id="login-form" class="space-y-4">
+                    <input type="email" id="login-email" placeholder="Email" class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 outline-none" required>
+                    <input type="password" id="login-password" placeholder="Mot de passe" class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 outline-none" required>
+                    
+                    <button type="submit" class="w-full bg-green-600 text-white font-semibold py-2.5 rounded-lg hover:bg-green-700 transition">
+                        Se connecter
+                    </button>
+                </form>
+
+                <div id="login-result" class="mt-4 text-sm hidden p-3 rounded-lg bg-gray-100 overflow-auto text-xs font-mono"></div>
+            </div>
+
+            <!-- Voir mes candidatures -->
+            <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">4. Voir mes candidatures</h3>
+                <p class="text-gray-500 text-sm mb-4">Affiche vos candidatures et les fichiers uploadés.</p>
+                
+                <button onclick="mesCandidatures()" class="w-full bg-indigo-600 text-white font-semibold py-2.5 rounded-lg hover:bg-indigo-700 transition">
+                    Récupérer mes candidatures
+                </button>
+
+                <div id="candidatures-result" class="mt-4 hidden p-3 rounded-lg bg-gray-900 text-green-400 overflow-auto h-48 text-xs font-mono"></div>
+            </div>
+
+        </div>
+
+        <!-- Postuler -->
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">5. Postuler à une offre (CV + Diplôme)</h3>
+            
+            <form id="candidature-form" class="space-y-4">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">ID de l'offre</label>
+                        <input type="number" id="offre-id" placeholder="Ex: 1" class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Token (de la connexion)</label>
+                        <input type="text" id="token" placeholder="Collez votre token ici" class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 outline-none text-xs" required>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">📄 Votre CV (PDF/JPG/PNG)</label>
+                        <input type="file" id="cv-file" accept=".pdf,.jpg,.jpeg,.png" class="w-full border rounded-lg p-2.5" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">🎓 Votre Diplôme (PDF/JPG/PNG)</label>
+                        <input type="file" id="diplome-file" accept=".pdf,.jpg,.jpeg,.png" class="w-full border rounded-lg p-2.5" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="w-full bg-orange-600 text-white font-semibold py-2.5 rounded-lg hover:bg-orange-700 transition">
+                    Postuler 🚀
+                </button>
+            </form>
+
+            <div id="candidature-result" class="mt-4 text-sm hidden p-3 rounded-lg bg-gray-100 overflow-auto text-xs font-mono max-h-48"></div>
+        </div>
+
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+
+        // Tester la santé
+        async function checkHealth() {
+            try {
+                const res = await fetch(`${API_URL}/health`);
+                const data = await res.json();
+                document.getElementById('health-result').classList.remove('hidden');
+                document.getElementById('health-message').innerText = data.message;
+            } catch (error) {
+                alert("Erreur de connexion ! Assure-toi que le serveur (npm start) tourne.");
+            }
+        }
+
+        // Inscription
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                prenom: document.getElementById('prenom').value,
+                nom: document.getElementById('nom').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                role: 'CANDIDAT'
+            };
+
+            try {
+                const res = await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                
+                const resultDiv = document.getElementById('register-result');
+                resultDiv.classList.remove('hidden');
+                
+                if (res.ok) {
+                    resultDiv.classList.add('bg-green-100', 'text-green-800');
+                    resultDiv.classList.remove('bg-red-100', 'text-red-800', 'bg-gray-100');
+                    resultDiv.innerHTML = `<b>✅ Succès !</b> Token généré :<br><br><span class="break-all">${data.token}</span>`;
+                    // Auto-remplir le token pour la postulation
+                    document.getElementById('token').value = data.token;
+                } else {
+                    resultDiv.classList.add('bg-red-100', 'text-red-800');
+                    resultDiv.classList.remove('bg-green-100', 'text-green-800', 'bg-gray-100');
+                    resultDiv.innerText = `❌ Erreur: ${data.message || JSON.stringify(data.errors)}`;
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        });
+
+        // Créer une offre (RH)
+        document.getElementById('create-offre-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('rh-email').value;
+            const password = document.getElementById('rh-password').value;
+            
+            try {
+                // 1. Créer un compte RH s'il n'existe pas
+                await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email, password,
+                        nom: 'RH',
+                        prenom: 'Admin',
+                        role: 'RH'
+                    })
+                }).catch(() => {}); // Ignorer si existe déjà
+
+                // 2. Se connecter
+                const loginRes = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const loginData = await loginRes.json();
+                const rhToken = loginData.token;
+
+                // 3. Créer l'offre
+                const offreRes = await fetch(`${API_URL}/offres`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${rhToken}`
+                    },
+                    body: JSON.stringify({
+                        titre: document.getElementById('offre-titre').value,
+                        description: document.getElementById('offre-description').value,
+                        competences_requises: JSON.stringify([{nom: 'Python', poids: 30}]),
+                        diplome_requis: 'Bac+2',
+                        experience_requise: 2
+                    })
+                });
+                const offreData = await offreRes.json();
+                
+                const resultDiv = document.getElementById('create-offre-result');
+                resultDiv.classList.remove('hidden');
+                
+                if (offreRes.ok) {
+                    resultDiv.classList.add('bg-green-100', 'text-green-800');
+                    resultDiv.classList.remove('bg-red-100', 'text-red-800');
+                    resultDiv.innerHTML = `✅ Offre créée ! ID: <b>${offreData.offre.id}</b><br>Utilisez cet ID pour postuler`;
+                    document.getElementById('offre-id').value = offreData.offre.id;
+                } else {
+                    resultDiv.classList.add('bg-red-100', 'text-red-800');
+                    resultDiv.classList.remove('bg-green-100', 'text-green-800');
+                    resultDiv.innerHTML = `❌ ${offreData.message}`;
+                }
+            } catch (error) {
+                const resultDiv = document.getElementById('create-offre-result');
+                resultDiv.classList.remove('hidden', 'bg-green-100', 'text-green-800');
+                resultDiv.classList.add('bg-red-100', 'text-red-800');
+                resultDiv.innerHTML = `❌ Erreur: ${error.message}`;
+            }
+        });
+
+        // Récupérer offres
+        async function fetchOffres() {
+            try {
+                const res = await fetch(`${API_URL}/offres`);
+                const data = await res.json();
+                
+                const resultDiv = document.getElementById('offres-result');
+                resultDiv.classList.remove('hidden');
+                if (data.offres && data.offres.length > 0) {
+                    resultDiv.innerHTML = JSON.stringify(data.offres, null, 2);
+                    // Auto-remplir le premier ID d'offre
+                    if (data.offres[0]) {
+                        document.getElementById('offre-id').value = data.offres[0].id;
+                    }
+                } else {
+                    resultDiv.innerHTML = '⚠️ Aucune offre ouverte. Créez-en une d\'abord !';
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        // Connexion
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                email: document.getElementById('login-email').value,
+                password: document.getElementById('login-password').value
+            };
+
+            try {
+                const res = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                
+                const resultDiv = document.getElementById('login-result');
+                resultDiv.classList.remove('hidden');
+                
+                if (res.ok) {
+                    resultDiv.classList.add('bg-green-100', 'text-green-800');
+                    resultDiv.classList.remove('bg-red-100', 'text-red-800', 'bg-gray-100');
+                    resultDiv.innerHTML = `<b>✅ Connecté !</b><br><br>Token:<br><span class="break-all">${data.token}</span>`;
+                    // Auto-remplir le token
+                    document.getElementById('token').value = data.token;
+                } else {
+                    resultDiv.classList.add('bg-red-100', 'text-red-800');
+                    resultDiv.classList.remove('bg-green-100', 'text-green-800', 'bg-gray-100');
+                    resultDiv.innerText = `❌ Erreur: ${data.message}`;
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        });
+
+        // Voir mes candidatures
+        async function mesCandidatures() {
+            const token = document.getElementById('token').value;
+            if (!token) {
+                alert('Veuillez vous connecter d\'abord !');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_URL}/candidatures/moi`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                
+                const resultDiv = document.getElementById('candidatures-result');
+                resultDiv.classList.remove('hidden');
+                resultDiv.innerHTML = JSON.stringify(data, null, 2);
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        // Postuler avec fichiers
+        document.getElementById('candidature-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const token = document.getElementById('token').value;
+            const offreId = document.getElementById('offre-id').value;
+            const cvFile = document.getElementById('cv-file').files[0];
+            const diplomeFile = document.getElementById('diplome-file').files[0];
+
+            if (!token) {
+                alert('Veuillez vous connecter d\'abord !');
+                return;
+            }
+
+            if (!cvFile || !diplomeFile) {
+                alert('Veuillez sélectionner les deux fichiers !');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('offre_id', offreId);
+            formData.append('cv', cvFile);
+            formData.append('diplome', diplomeFile);
+
+            try {
+                const res = await fetch(`${API_URL}/candidatures`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+                const data = await res.json();
+                
+                const resultDiv = document.getElementById('candidature-result');
+                resultDiv.classList.remove('hidden');
+                
+                if (res.ok) {
+                    resultDiv.classList.add('bg-green-100', 'text-green-800');
+                    resultDiv.classList.remove('bg-red-100', 'text-red-800', 'bg-gray-100');
+                    resultDiv.innerHTML = `<b>✅ Postulation réussie !</b><br><br>${JSON.stringify(data, null, 2)}`;
+                } else {
+                    resultDiv.classList.add('bg-red-100', 'text-red-800');
+                    resultDiv.classList.remove('bg-green-100', 'text-green-800', 'bg-gray-100');
+                    resultDiv.innerHTML = `<b>❌ Erreur:</b><br>${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                const resultDiv = document.getElementById('candidature-result');
+                resultDiv.classList.remove('hidden');
+                resultDiv.classList.add('bg-red-100', 'text-red-800');
+                resultDiv.innerText = `Erreur: ${error.message}`;
+                console.error(error);
+            }
+        });
+    </script>
+</body>
+</html>
