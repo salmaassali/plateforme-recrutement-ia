@@ -42,11 +42,17 @@ export default function ProfileScreen() {
         <Text style={styles.info}>🎓 Diplome.pdf</Text>
       </View>
 
-      <TouchableOpacity style={styles.button}>
+      <TouchableOpacity
+    style={styles.button}
+    onPress={() => navigation.navigate("EditProfile")}
+>
         <Text style={styles.buttonText}>Modifier le profil</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.button}>
+      <TouchableOpacity
+    style={styles.button}
+    onPress={() => navigation.navigate("EditProfile")}
+>
         <Text style={styles.buttonText}>Mes candidatures</Text>
       </TouchableOpacity>
 
